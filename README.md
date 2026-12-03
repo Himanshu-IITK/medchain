@@ -6,6 +6,7 @@
 ![Status](https://img.shields.io/badge/Status-Mini%20Project-green)
 
 **Author:** Himanshu Kumar
+
 **Domain:** Blockchain | **Tools:** VS Code, Python
 
 ## 📌 About
