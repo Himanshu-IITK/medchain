@@ -56,6 +56,9 @@ medchain/
 ├── blockchain.py       # Block and Blockchain classes (mining, validation, queries)
 ├── database.py         # SQLite schema
 ├── seed_demo.py        # Demo users and sample records
+├── screenshots/
+│   ├── dashboard-doctor.png
+│   └── dashboard-patient.png
 ├── requirements.txt
 ├── templates/          # Jinja2 HTML pages
 ├── static/style.css
@@ -101,12 +104,8 @@ Run tests: `python -m unittest discover -s tests -v`
 
 ## 📸 Screenshots
 
-Add images to a `screenshots/` folder and link them here:
-
-```
 ![Patient dashboard](screenshots/dashboard-patient.png)
 ![Doctor dashboard](screenshots/dashboard-doctor.png)
-```
 
 ## ⚠️ Limitations and Future Scope
 
