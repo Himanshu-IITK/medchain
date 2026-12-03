@@ -15,7 +15,7 @@ def uid(username):
 
 
 c = app.test_client()
-c.post("/register", data={"name": "Ayushi Rawat", "username": "patient1", "password": "demo123", "role": "patient"})
+c.post("/register", data={"name": "Himanshu Kumar", "username": "patient1", "password": "demo123", "role": "patient"})
 c.post("/register", data={"name": "Rakesh Sharma", "username": "doctor1", "password": "demo123", "role": "doctor"})
 
 c.post("/login", data={"username": "patient1", "password": "demo123"})

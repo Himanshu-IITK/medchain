@@ -5,10 +5,11 @@
 ![Domain](https://img.shields.io/badge/Domain-Blockchain-teal)
 ![Status](https://img.shields.io/badge/Status-Mini%20Project-green)
 
-**Author:** Ayushi Rawat | **Roll No.:** 2408410100022
+**Author:** Himanshu Kumar
 **Domain:** Blockchain | **Tools:** VS Code, Python
 
 ## 📌 About
+
 MedChain is a secure healthcare web application where **patients own and control their medical records**.
 Doctors upload prescriptions, test reports and medical history, while patients securely access and share
 records with authorised healthcare providers. A custom-built blockchain guarantees records cannot be tampered
@@ -16,6 +17,7 @@ with, giving **transparency, privacy and security**. It reduces paperwork, impro
 hospitals and protects sensitive patient information.
 
 ## ✨ Features
+
 - Patient and doctor roles with login and registration (passwords stored as salted hashes)
 - Doctors upload prescriptions, test reports and medical history (file or typed notes)
 - Patients grant or revoke doctor access at any time; unauthorised users get HTTP 403
@@ -26,18 +28,20 @@ hospitals and protects sensitive patient information.
 - Unit tests for chain validity, access rules and tamper detection
 
 ## 🧱 Tech Stack
-| Tool | Use |
-|---|---|
-| Python 3 | Core language |
-| Flask, Jinja2 | Web framework and templates |
-| SQLite | Users and off-chain record metadata |
-| hashlib (SHA-256) | Hashing files and blocks |
-| cryptography (Fernet) | File encryption |
-| Werkzeug | Password hashing |
-| HTML, CSS | User interface |
-| unittest | Testing |
+
+| Tool                  | Use                                 |
+| --------------------- | ----------------------------------- |
+| Python 3              | Core language                       |
+| Flask, Jinja2         | Web framework and templates         |
+| SQLite                | Users and off-chain record metadata |
+| hashlib (SHA-256)     | Hashing files and blocks            |
+| cryptography (Fernet) | File encryption                     |
+| Werkzeug              | Password hashing                    |
+| HTML, CSS             | User interface                      |
+| unittest              | Testing                             |
 
 ## 🏗 Architecture
+
 ```
 Browser (HTML/CSS) → Flask app.py → blockchain.py  (ledger: blockchain.json)
                                   → SQLite          (users + titles, off-chain)
@@ -45,6 +49,7 @@ Browser (HTML/CSS) → Flask app.py → blockchain.py  (ledger: blockchain.json)
 ```
 
 ## 📁 Project Structure
+
 ```
 medchain/
 ├── app.py              # Flask routes, access control, encryption, integrity checks
@@ -59,6 +64,7 @@ medchain/
 ```
 
 ## 🚀 Getting Started
+
 ```bash
 git clone https://github.com/<your-username>/medchain.git
 cd medchain
@@ -68,39 +74,46 @@ pip install -r requirements.txt
 python seed_demo.py              # optional demo data
 python app.py                    # open http://127.0.0.1:5000
 ```
+
 Demo logins: `patient1 / demo123` and `doctor1 / demo123`
 
 Run tests: `python -m unittest discover -s tests -v`
 
 ## ⚙️ How It Works
+
 1. **Upload:** file → SHA-256 hash → encrypted and saved → `RECORD_ADDED` block mined.
 2. **Share:** patient grants access → `ACCESS_GRANTED` block; revoking mines `ACCESS_REVOKED`. Current permissions are derived by replaying these blocks.
 3. **View:** permission checked on the chain, file decrypted, hash compared with the on-chain hash, then `RECORD_ACCESSED` is logged.
 4. **Validate:** each block stores the previous block's hash, so any edit breaks the chain and is detected.
 
-| Transaction | Created when |
-|---|---|
-| `RECORD_ADDED` | A record is uploaded |
+| Transaction                         | Created when                     |
+| ----------------------------------- | -------------------------------- |
+| `RECORD_ADDED`                      | A record is uploaded             |
 | `ACCESS_GRANTED` / `ACCESS_REVOKED` | Patient shares or removes access |
-| `RECORD_ACCESSED` | A record is downloaded |
+| `RECORD_ACCESSED`                   | A record is downloaded           |
 
 ## 🛡 Tamper Detection Demo
+
 1. Open the **Blockchain** page: "Chain is valid".
 2. Stop the app and edit any value in `data/blockchain.json`.
 3. Restart and reload: the block turns red and new writes are refused.
 4. Flip a byte in any `data/files/*.enc` file: the record shows a red **tampered** badge.
 
 ## 📸 Screenshots
+
 Add images to a `screenshots/` folder and link them here:
+
 ```
-![Patient dashboard](screenshots/dashboard.png)
-![Blockchain ledger](screenshots/ledger.png)
+![Patient dashboard](screenshots/dashboard-patient.png)
+![Doctor dashboard](screenshots/dashboard-doctor.png)
 ```
 
 ## ⚠️ Limitations and Future Scope
+
 - Single-node chain (no peer network or consensus)
 - No CSRF tokens or two-factor login; access is per doctor, not per record
 - Future: Ethereum and Solidity smart contracts, IPFS storage, multi-hospital nodes, mobile app
 
 ## 📄 License
-Educational mini project. Add a license (for example MIT) if you want others to reuse it.
+
+Educational mini project.
