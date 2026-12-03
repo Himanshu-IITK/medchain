@@ -1,0 +1,4 @@
+<div class="flash {{ 'success' if chain_ok else 'error' }}">
+  {{ '✔' if chain_ok else '⚠' }} Blockchain status: {{ chain_msg }}
+  <a href="{{ url_for('view_chain') }}">View ledger</a>
+</div>

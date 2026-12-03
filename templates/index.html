@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Your medical records. Your control.</h1>
+  <p>A secure healthcare application where patients own their records, doctors upload prescriptions,
+     test reports and history, and every action is sealed on a tamper-proof blockchain.</p>
+  <a class="btn" href="{{ url_for('register') }}">Get started</a>
+  <a class="btn ghost" href="{{ url_for('login') }}">Login</a>
+</section>
+<section class="grid3">
+  <div class="card"><h3>🔒 Privacy</h3><p>Files are encrypted at rest. Only fingerprints (hashes) go on the chain, never personal data.</p></div>
+  <div class="card"><h3>🧾 Transparency</h3><p>Every upload, access grant, revoke and file view is logged as a block you can audit.</p></div>
+  <div class="card"><h3>🛡 Security</h3><p>Change one byte of a record or block and the integrity check fails instantly.</p></div>
+</section>
+{% endblock %}

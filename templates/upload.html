@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card narrow">
+  <h2>Add medical record</h2>
+  {% if choices %}
+  <form method="post" enctype="multipart/form-data">
+    <label>Patient
+      <select name="patient_id">{% for c in choices %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select>
+    </label>
+    <label>Record type
+      <select name="record_type">{% for t in types %}<option>{{ t }}</option>{% endfor %}</select>
+    </label>
+    <label>Title<input name="title" required placeholder="e.g. Blood test - Nov 2026"></label>
+    <label>Description (optional)<input name="description"></label>
+    <label>Upload file (pdf, png, jpg, txt)<input type="file" name="file"></label>
+    <label>…or type notes<textarea name="notes" rows="4"></textarea></label>
+    <button class="btn">Encrypt &amp; add to blockchain</button>
+  </form>
+  {% else %}<p class="muted">No patient has granted you access yet.</p>{% endif %}
+</div>
+{% endblock %}

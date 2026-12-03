@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Blockchain Ledger</h2>
+<div class="flash {{ 'success' if chain_ok else 'error' }}">{{ '✔' if chain_ok else '⚠' }} {{ chain_msg }} · proof-of-work difficulty {{ difficulty }}</div>
+{% for item in blocks %}
+<div class="card block {{ 'badblock' if item.bad }}">
+  <div class="row"><strong>Block #{{ item.b.index }}</strong><small>{{ item.b.timestamp|dt }}</small></div>
+  <div class="hash"><b>Hash:</b> {{ item.b.hash }}</div>
+  <div class="hash"><b>Previous:</b> {{ item.b.previous_hash }}</div>
+  <div class="hash"><b>Nonce:</b> {{ item.b.nonce }}</div>
+  {% for tx in item.b.transactions %}
+  <details><summary>{{ tx.type }}</summary><pre>{{ tx|tojson(indent=2) }}</pre></details>
+  {% endfor %}
+</div>
+{% endfor %}
+{% endblock %}

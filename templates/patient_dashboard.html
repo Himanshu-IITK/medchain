@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "_banner.html" %}
+<h2>My Medical Records</h2>
+<div class="card">
+  <div class="row"><span>{{ records|length }} record(s)</span><a class="btn" href="{{ url_for('upload') }}">+ Add record</a></div>
+  {% include "_records.html" %}
+</div>
+<div class="grid2">
+  <div class="card">
+    <h3>Share with healthcare providers</h3>
+    {% if can_grant %}
+    <form method="post" action="{{ url_for('access', action='grant') }}" class="inline">
+      <select name="doctor_id">{% for d in can_grant %}<option value="{{ d.id }}">Dr. {{ d.name }} (@{{ d.username }})</option>{% endfor %}</select>
+      <button class="btn">Grant access</button>
+    </form>
+    {% else %}<p class="muted">No other doctors registered.</p>{% endif %}
+    <h4>Doctors with access</h4>
+    {% for d in with_access %}
+    <form method="post" action="{{ url_for('access', action='revoke') }}" class="inline">
+      <input type="hidden" name="doctor_id" value="{{ d.id }}">
+      <span>Dr. {{ d.name }}</span><button class="btn danger small">Revoke</button>
+    </form>
+    {% else %}<p class="muted">Nobody has access.</p>{% endfor %}
+  </div>
+  <div class="card">
+    <h3>Activity log (from blockchain)</h3>
+    <ul class="log">
+    {% for l in log %}<li><b>{{ l.text }}</b><br><small>{{ l.ts|dt }} · block #{{ l.block }}</small></li>
+    {% else %}<li class="muted">No activity yet.</li>{% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Records of {{ patient_name }}</h2>
+<div class="card">
+  {% if user['role'] == 'doctor' %}<div class="row"><span></span><a class="btn" href="{{ url_for('upload') }}">+ Add record</a></div>{% endif %}
+  {% include "_records.html" %}
+</div>
+{% endblock %}

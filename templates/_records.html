@@ -1,0 +1,16 @@
+{% if records %}
+<table>
+  <tr><th>Title</th><th>Type</th><th>Added by</th><th>Date</th><th>Block</th><th>Integrity</th><th></th></tr>
+  {% for r in records %}
+  <tr>
+    <td><strong>{{ r.title }}</strong>{% if r.description %}<br><small>{{ r.description }}</small>{% endif %}</td>
+    <td>{{ r.record_type }}</td>
+    <td>{{ r.uploader }}</td>
+    <td>{{ r.ts|dt }}</td>
+    <td>#{{ r.block_index }}</td>
+    <td><span class="badge {{ r.status }}">{{ r.status }}</span></td>
+    <td><a href="{{ url_for('download', record_id=r.record_id) }}">Download</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<p class="muted">No records yet.</p>{% endif %}

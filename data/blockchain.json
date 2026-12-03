@@ -1,0 +1,48 @@
+[
+  {
+    "index": 0,
+    "timestamp": 1796069695.0161219,
+    "transactions": [
+      {
+        "type": "GENESIS",
+        "message": "MedChain genesis block",
+        "timestamp": 1796069695.01612
+      }
+    ],
+    "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce": 493,
+    "hash": "000c748ba8c933824781905d40c1c2cc9e1c9c45aa30115f5a8ee34df8f61041"
+  },
+  {
+    "index": 1,
+    "timestamp": 1796070205.7746246,
+    "transactions": [
+      {
+        "type": "ACCESS_GRANTED",
+        "patient_id": 2,
+        "doctor_id": 1,
+        "actor_id": 2,
+        "timestamp": 1796070205.77462
+      }
+    ],
+    "previous_hash": "000c748ba8c933824781905d40c1c2cc9e1c9c45aa30115f5a8ee34df8f61041",
+    "nonce": 1641,
+    "hash": "000a6d6bc7e09591bac7bd150e268f73aa8ceeb8e223100317f300d1765fb369"
+  },
+  {
+    "index": 2,
+    "timestamp": 1796070212.0340607,
+    "transactions": [
+      {
+        "type": "ACCESS_REVOKED",
+        "patient_id": 2,
+        "doctor_id": 1,
+        "actor_id": 2,
+        "timestamp": 1796070212.0340564
+      }
+    ],
+    "previous_hash": "000a6d6bc7e09591bac7bd150e268f73aa8ceeb8e223100317f300d1765fb369",
+    "nonce": 162,
+    "hash": "0007dd846d63cc1b32163af06ffc6206086252efb826bee16754d3b92b6139e8"
+  }
+]
